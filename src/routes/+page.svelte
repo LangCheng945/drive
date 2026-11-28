@@ -18,7 +18,7 @@
   let thumbnail = $state<string | null>(null);
   let thumbnailTask: Promise<string | null> = Promise.resolve(null);
   let mode = $state<'once' | 'day'>('day');
-  let visibility = $state<'public' | 'unlisted'>('public');
+  let visibility = $state<'public' | 'unlisted'>('unlisted');
   let publicRefresh = $state(0);
   let verification = $state('');
   let revision = $state(0);
@@ -158,8 +158,8 @@
       ondrop={drop} role="region" aria-label="拖曳檔案上傳區域">
       <input bind:this={input} type="file" hidden onchange={() => choose(input.files?.[0])} disabled={busy || !status?.uploadsEnabled}/>
       <div class="transfer-cloud" aria-hidden="true"><CloudUpload size={25} strokeWidth={1.6}/></div>
-      <div class="transfer-drop-copy"><h2>{dragging ? '放開以選取檔案' : '拖曳檔案至此'}</h2><p>單檔最高 {formatBytes(status?.maxFile ?? 50000000)}，每次一個</p></div>
-      <button class="transfer-browse" onclick={() => input.click()} disabled={busy || !status?.uploadsEnabled}>選擇檔案</button>
+      <div class="transfer-drop-copy"><h2>{dragging ? '放開以選取檔案' : '拖曳檔案至此'}</h2><p>單檔最高 {formatBytes(status?.maxFile ?? 50000000)}，每次一個</p><p id="transfer-current-visibility">{visibility === 'public' ? '公開：檔案會顯示在公開列表' : '不公開：持有連結的人才能下載'}</p></div>
+      <button class="transfer-browse" aria-describedby="transfer-current-visibility" onclick={() => input.click()} disabled={busy || !status?.uploadsEnabled}>選擇檔案</button>
     </div>
     {#if file || history.length}
       <div class="transfer-queue" aria-label="本次傳送紀錄">
